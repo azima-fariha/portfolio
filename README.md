@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Azima Islam Fariha — Portfolio
 
-## Getting Started
+Personal portfolio site: bento-style homepage (live GitHub panel, skills, featured
+projects, experience, contact), with each project linking to a Lab Notebook–style
+case-study page, and a full résumé page with CV download.
 
-First, run the development server:
+Built with Next.js 16 (App Router) + TypeScript + Tailwind CSS v4, MDX project
+write-ups (`src/content/projects/*.mdx`), and the GitHub API for live repo stats.
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Editing content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Profile, skills, experience, education, certifications**: `src/lib/data.ts`
+- **Projects (case studies)**: add/edit `.mdx` files in `src/content/projects/`
+  (frontmatter: `title`, `slug`, `summary`, `period`, `role`, `tags`, `repo`,
+  `proprietary`, `featured`, `order`)
+- **Résumé PDF**: replace `public/Azima-Islam-Fariha-CV.pdf` and keep the filename
+  in sync with `profile.resumeFile` in `src/lib/data.ts`
 
-## Learn More
+## Live GitHub panel
 
-To learn more about Next.js, take a look at the following resources:
+Works out of the box using the public GitHub REST API (top repos by stars, no auth).
+To enable **pinned repos** and the **contribution-calendar heatmap**, copy
+`.env.local.example` to `.env.local` and set `GITHUB_TOKEN` to a GitHub personal
+access token (classic, no scopes needed — it only reads public data).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploying
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Push to GitHub and import the repo on [Vercel](https://vercel.com/new) — zero config
+needed. Add `GITHUB_TOKEN` as an environment variable there too if you want the
+pinned-repos/contribution-graph feature in production.

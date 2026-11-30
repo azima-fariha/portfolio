@@ -1,0 +1,30 @@
+---
+title: "Automated Visual QC for Cable Defect Detection"
+slug: "cable-defect-detection"
+summary: "A multi-label TensorFlow/Keras image classifier that automated SAC cable defect detection, validated with Grad-CAM before deployment sign-off."
+period: "Apr 2022 – Sep 2023"
+role: "AI & Knowledge Engineer, MVI PROPLANT Nord"
+tags: ["TensorFlow", "Keras", "Computer Vision", "Grad-CAM", "LabelImg"]
+proprietary: true
+featured: true
+order: 3
+---
+
+## Problem
+
+Manual visual inspection of SAC cable assemblies for defects was slow and inconsistent across inspectors, and management needed an automated check that inspectors would actually trust before it replaced any manual sign-off step.
+
+## Approach
+
+- Prototyped the detection pipeline from scratch: collected and annotated training images with **LabelImg**, then applied data augmentation to cover the range of defect types and imaging conditions seen on the line.
+- Shipped a **multi-label TensorFlow/Keras classifier**, since a single cable could exhibit more than one defect type simultaneously — a plain multi-class setup would have under-specified the problem.
+- Before deployment sign-off, validated model reliability **and interpretability per defect type using Grad-CAM**, so the team could visually confirm the model was keying on the actual defect region rather than an incidental correlation — a trust-building step that mattered as much as raw accuracy for getting sign-off.
+- Tracked delivery and collaborated cross-functionally via Jira, Confluence, and BitBucket.
+
+## Outcome
+
+A deployed, multi-label defect classifier with per-defect-type interpretability evidence, giving the team a basis to trust automated QC over a purely manual process.
+
+## Note
+
+This was proprietary work delivered at MVI PROPLANT Nord — no public repository or demo is available, and details here are limited to what's safe to describe without disclosing proprietary defect data or imagery.

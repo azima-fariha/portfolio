@@ -1,0 +1,44 @@
+---
+title: "Agentic Recipe Discovery Platform"
+slug: "agentic-recipe-discovery"
+summary: "A 7-service, event-driven agentic RAG platform — LangGraph agent, Kafka-driven embedding pipeline, and Qdrant vector search behind an API gateway."
+period: "Oct 2025 – Present"
+role: "Solo designer & builder"
+tags: ["LangChain", "LangGraph", "MCP", "Kafka", "Qdrant", "FastAPI", "Docker"]
+repo: "https://github.com/azima-fariha/recipe-management-app"
+proprietary: false
+featured: true
+order: 1
+---
+
+## Problem
+
+After a layoff in October 2025, I wanted to move from marketing data science into applied LLM/agentic engineering — not by taking another course, but by shipping a real, production-shaped system end to end: architecture, implementation, and deployment. Recipe discovery was the test bed; the actual goal was depth in agentic RAG, event-driven microservices, and vector search under realistic constraints (polyglot persistence, service boundaries, fallback behavior).
+
+## Approach
+
+I designed a 7-service, event-driven architecture rather than a single monolithic script, specifically to force real decisions about service boundaries, data ownership, and failure handling:
+
+- **API gateway** proxying to independent **user**, **recipe**, **embedding**, and **agent** services.
+- **Agent service**: a LangGraph-orchestrated LLM agent (GPT-4.1-mini) that uses MCP tool servers to search a Qdrant vector store for matching recipes, and generates a new recipe as a fallback when no match exists — a complete agentic RAG pipeline rather than a plain retrieve-then-generate chain.
+- **Embedding service**: a Kafka-driven pipeline using OpenAI `text-embedding-3-large` that indexes recipe data into Qdrant in near real time as recipes are created, so search stays current without a batch reindex step.
+- **Polyglot persistence**, matched to each service's access pattern: MySQL/SQLAlchemy for user profiles, MongoDB/Beanie for recipe documents, Qdrant for vector search.
+
+## Architecture
+
+```
+Client → API Gateway → ┬─ User Service       (MySQL / SQLAlchemy)
+                        ├─ Recipe Service     (MongoDB / Beanie)
+                        ├─ Embedding Service  (Kafka consumer → OpenAI embeddings → Qdrant)
+                        └─ Agent Service      (LangGraph + MCP tool servers → Qdrant search → GPT-4.1-mini fallback)
+```
+
+The whole stack is deployed via Docker Compose, with Kafka decoupling recipe writes from embedding/indexing so the agent service never blocks on embedding latency.
+
+## Why this project
+
+Most portfolio "LLM projects" are a single notebook calling an API. This one was deliberately scoped to require the parts of agentic systems that are easy to skip and hard to learn passively: tool-calling via MCP servers, event-driven consistency between a document store and a vector store, and a fallback path when retrieval comes up empty — the same shape of problem that shows up in production RAG systems.
+
+## Links
+
+- Repository: [github.com/azima-fariha/recipe-management-app](https://github.com/azima-fariha/recipe-management-app)
